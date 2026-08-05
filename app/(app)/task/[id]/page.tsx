@@ -438,7 +438,7 @@ export default function FocusPage() {
                       }}
                     />
                     <button
-                      onClick={handleSendChatMessage}
+                      onClick={() => handleSendChatMessage()}
                       disabled={!chatInput.trim() || chatLoading}
                       style={{
                         padding: "0.75rem 1.5rem",
