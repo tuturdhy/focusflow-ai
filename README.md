@@ -4,24 +4,60 @@
 
 An adaptive AI-powered study assistant designed for neurodivergent and all learners. FocusFlow transforms overwhelming academic tasks into manageable steps and adapts in real-time when you get stuck.
 
+---
+
 ## 🎯 The Problem
 
 Students often know WHAT they need to do, but struggle with:
+
 - **Starting tasks** — "I have a huge project and I don't know where to begin"
 - **Feeling overwhelmed** — Large assignments feel impossible
 - **Staying focused** — Distractions compound the problem
 - **Getting unstuck** — Traditional tools don't adapt when you struggle
+- **Finding support** — Tutors aren't available 24/7
+- **Communication barriers** — Not everyone learns the same way (text, voice, etc.)
+
+---
 
 ## 💡 The Solution
 
 FocusFlow AI provides:
 
-1. **AI Task Breakdown** — Transforms large tasks into 4-6 concrete, actionable steps
-2. **Focus Mode** — Clean, distraction-free interface showing only the current step
-3. **I'm Stuck Adaptation** — When you get stuck, FocusFlow adapts the plan in real-time
-4. **Personalized Experience** — Learns your preferences and adjusts accordingly
+### 1. **AI Task Breakdown**
+Transforms large tasks into 4-6 concrete, actionable steps using Groq LLM.
 
-### The Signature Feature: "I'm Stuck"
+### 2. **Focus Mode**
+Clean, distraction-free interface showing only the current step.
+
+### 3. **I'm Stuck Adaptation**
+When you get stuck, FocusFlow adapts the plan in real-time.
+
+### 4. **Conversational AI Tutor**
+Chat-based assistant that understands your task context and provides personalized explanations.
+
+### 5. **Multimodal Communication**
+- 💬 **Text Chat** — Ask questions, get detailed explanations
+- 🎤 **Voice Mode** — Speak naturally, listen to responses in natural voice (ElevenLabs)
+- 🔄 **Real-time Switching** — Change between text and voice anytime
+
+### 6. **Emotion-Aware Learning** (Camera - Future)
+Optional camera detects your emotional state and proactively adapts:
+- 😤 Frustrated? → Simplifies the explanation
+- 😕 Confused? → Provides examples and breaks it down further
+- 😴 Bored? → Increases engagement, changes approach
+- 😰 Overwhelmed? → Takes a pause, reduces cognitive load
+
+### 7. **Persistent Learning Context**
+Your chat history follows you across all steps—the AI remembers what you've already learned.
+
+### 8. **Personalized Experience**
+Learns your preferences and adjusts accordingly.
+
+---
+
+## ✨ Key Features
+
+### **The Signature Feature: "I'm Stuck"**
 
 When you click "I'm Stuck," you choose why:
 - "This feels too big" → Plan makes steps smaller
@@ -30,651 +66,298 @@ When you click "I'm Stuck," you choose why:
 - "I'm overwhelmed" → Removes distractions, shows one action
 - "I don't know what to do next" → Provides specific, concrete next step
 
-## 🏗️ Architecture
+---
 
-### Technology Stack
+### **Conversational AI Tutor**
+- 🤖 Understands task context (what you're learning)
+- 💭 Retains conversation history (persistent across all steps)
+- 🎯 Adapts explanations to your level
+- 📚 Provides step-by-step guidance
+- 🔄 Adjusts approach based on what doesn't work
 
-**Frontend:**
-- Next.js 14+ (App Router)
-- React 18+
-- TypeScript
-- Tailwind CSS
-- Framer Motion (animations)
+### **Dual-Mode Tutoring (Text + Voice)**
 
-**Backend:**
-- Next.js API Routes
-- Server-side AI integration
+**Text Mode:**
+- Type your question
+- Get detailed, written explanations
+- Read at your own pace
 
-**AI:**
-- Google Gemini API (gemini-1.5-flash)
-- Structured output with Zod validation
-- Deterministic fallback planner
+**Voice Mode:**
+- 🎤 Click and speak your question naturally
+- Web Speech API transcribes your voice
+- AI responds in text + natural voice (ElevenLabs)
+- 🔊 Listen while reading—perfect for multitasking
 
-**Storage (MVP):**
-- localStorage for user preferences and tasks
-- Can be upgraded to MongoDB Atlas
+**Why Dual-Mode?**
+- Some students prefer reading
+- Some prefer listening
+- Some want both simultaneously
+- You can switch anytime
 
-**Authentication:**
-- Custom auth with localStorage (demo)
-- Upgradeable to NextAuth.js or proper auth service
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18+ (check with `node --version`)
-- npm or yarn
-- Git
-- Google Gemini API key ([get it here](https://aistudio.google.com/))
-
-### Installation
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/yourusername/focusflow-ai.git
-cd focusflow-ai
-
-# 2. Install dependencies
-npm install
-
-# 3. Create .env.local file
-cp .env.example .env.local
-
-# 4. Add your Gemini API key
-# Edit .env.local and add:
-# GEMINI_API_KEY=your_api_key_here
-```
-
-### Running Locally
-
-```bash
-# Development server
-npm run dev
-
-# Opens at http://localhost:3000
-```
-
-### Building for Production
-
-```bash
-# Build the application
-npm run build
-
-# Start production server
-npm start
-```
-
-## 📋 Project Structure
-
-```
-focusflow-ai/
-├── app/                          # Next.js App Router
-│   ├── layout.tsx               # Root layout
-│   ├── page.tsx                 # Landing page
-│   ├── globals.css              # Global styles
-│   ├── auth/                    # Authentication pages
-│   │   ├── login/page.tsx
-│   │   └── register/page.tsx
-│   └── (app)/                   # Protected app routes
-│       ├── dashboard/page.tsx
-│       ├── onboarding/page.tsx
-│       ├── task/[id]/page.tsx
-│       ├── focus/[id]/page.tsx
-│       └── completion/[id]/page.tsx
-│
-├── components/
-│   ├── common/                  # Reusable UI components
-│   │   ├── Button.tsx
-│   │   ├── Card.tsx
-│   │   ├── Input.tsx
-│   │   ├── Modal.tsx
-│   │   └── LoadingSpinner.tsx
-│   ├── layout/                  # Layout components
-│   │   ├── Navbar.tsx
-│   │   └── Footer.tsx
-│   ├── auth/                    # Authentication components
-│   │   ├── LoginForm.tsx
-│   │   ├── RegisterForm.tsx
-│   │   └── AuthContext.tsx
-│   └── landing/                 # Landing page sections
-│       ├── Hero.tsx
-│       ├── ProblemSection.tsx
-│       ├── HowItWorksSection.tsx
-│       ├── ImStuckSection.tsx
-│       ├── FeaturesSection.tsx
-│       └── AccessibilitySection.tsx
-│
-├── lib/
-│   ├── ai/
-│   │   ├── gemini.ts           # Gemini API integration
-│   │   └── schemas.ts          # Zod validation schemas
-│   └── utils/
-│       └── cn.ts               # Utility functions
-│
-├── types/
-│   └── index.ts                # TypeScript type definitions
-│
-├── public/                      # Static assets
-│
-└── [Config files]
-    ├── tsconfig.json
-    ├── next.config.ts
-    ├── tailwind.config.ts
-    ├── postcss.config.js
-    └── .env.example
-```
-
-## 🎮 User Journey
-
-### Landing Page
-Users first see an elegant, modern landing page that explains:
-- What FocusFlow does
-- Why it's different from traditional tools
-- The problem it solves
-- Key features
-
-### Registration
-New users sign up with name, email, and password.
-
-### Onboarding (3 steps)
-1. **Focus Duration** — Choose preferred focus time (5, 10, 15, or 25 minutes)
-2. **Support Style** — Select preferred support approach (gentle, direct, simple, detailed)
-3. **Challenges** — Identify what usually makes tasks difficult
-
-### Dashboard
-- Welcome greeting
-- Task input field
-- Example tasks to click
-- Quick tips
-
-### Task Breakdown
-- Shows original task and summary
-- Displays AI-generated 4-6 step breakdown
-- Shows estimated total time and step count
-- Each step includes: title, description, time, difficulty, and optional tip
-
-### Focus Mode (The Core Experience)
-- Fullscreen, distraction-free interface
-- Shows current step prominently
-- Timer showing elapsed time vs. suggested time
-- Optional tip displayed
-- Two main buttons:
-  - **Start/Pause** — Control the timer
-  - **I'm Stuck** — Opens adaptation modal
-  - **Done with this step** — Moves to next step
-
-### I'm Stuck Modal
-- Shows 5 common reasons for being stuck
-- AI adapts the current step based on selection
-- Displays new, adapted step
-- Returns to Focus Mode with new plan
-
-### Completion
-- Success screen celebrating completion
-- Motivational message
-- Options to start another task or return to dashboard
-
-## 🔑 Key Features
-
-### 1. AI Task Breakdown
-**File:** `lib/ai/gemini.ts` → `generateTaskBreakdown()`
-
-- Analyzes academic task
-- Creates 4-6 specific, actionable steps
-- Respects user preferences
-- Returns structured data (validated with Zod)
+### **Emotion Detection (Future - Phase 2)**
+Optional camera provides:
+- 📷 Real-time emotion recognition
+- 😊 Detects: frustration, confusion, stress, boredom, engagement
+- 🤖 Proactive responses before you ask
+- 💡 Automatic adaptations based on emotional state
 
 **Example:**
 ```
-Input: "Prepare for my networking exam"
-Output:
-- Review IP addressing (10 min, easy)
-- Practice 3 subnetting examples (10 min, medium)
-- Review routing basics (10 min, medium)
-- Take practice quiz (15 min, medium)
+Camera detects: 😤 Frustration
+AI: "I see you're struggling. Want me to simplify this step?"
+→ Step automatically adjusts
 ```
 
-### 2. Focus Mode
-**File:** `app/(app)/focus/[id]/page.tsx`
-
-- Minimal, distraction-free interface
-- Timer with elapsed/suggested time
-- Single task displayed prominently
-- Only 3 actionable buttons:
-  - Start/Pause
-  - I'm Stuck
-  - Done with this step
-
-### 3. Adaptive AI (The Innovation)
-**File:** `lib/ai/gemini.ts` → `adaptTask()`
-
-When user clicks "I'm Stuck" and selects a reason:
-
-```
-Input: 
-- Current step: "Practice subnetting"
-- Reason: "This feels too big"
-
-Output:
-- Acknowledgment: "That's okay. Let's make it smaller."
-- New step: "Find ONE subnetting problem and solve it (5 min)"
-- Support: "You're doing great. Focus on just this one."
-```
-
-**Strategies:**
-- `smaller_step` — Break down further
-- `clarify` — Provide example/explanation
-- `take_break` — Suggest 5-min break
-- `simplify_all` — Reduce everything to basics
-- `be_specific` — Give exact action
-
-### 4. Personalization
-**File:** `app/(app)/onboarding/page.tsx`
-
-Onboarding collects:
-- Preferred focus duration
-- Support style preference
-- Common challenges
-
-This data is stored in localStorage and passed to AI for personalized breakdowns.
-
-## 🔒 Security
-
-### Current Implementation (MVP)
-- User data stored in localStorage
-- No authentication backend (demo-only)
-- No sensitive data transmission
-
-### Production Recommendations
-- Implement proper authentication (NextAuth.js, Firebase Auth)
-- Use MongoDB Atlas for data persistence
-- Environment variables for API keys
-- HTTPS only
-- Rate limiting on AI endpoints
-- Input validation and sanitization
-
-### API Key Security
-- `GEMINI_API_KEY` stored only in `.env.local`
-- Never exposed to frontend
-- Never committed to Git
-- Used only in server-side functions
-
-## 🧩 Component System
-
-### Button Component
-```tsx
-<Button variant="primary" | "secondary" | "ghost" | "danger" size="sm" | "md" | "lg">
-  Click me
-</Button>
-```
-
-### Card Component
-```tsx
-<Card variant="default" | "elevated" | "outlined">
-  <CardHeader>Header</CardHeader>
-  <CardContent>Content</CardContent>
-  <CardFooter>Footer</CardFooter>
-</Card>
-```
-
-### Modal Component
-```tsx
-<Modal isOpen={true} onClose={() => {}} title="Title">
-  Content
-</Modal>
-```
-
-### Input Component
-```tsx
-<Input
-  label="Email"
-  type="email"
-  error="Error message"
-  helperText="Helper text"
-/>
-```
-
-## 🎨 Design System
-
-### Color Palette
-- **Primary:** `#5B5CE2` (Deep Indigo)
-- **Primary Dark:** `#4142B5`
-- **Accent Lavender:** `#8B7CF6`
-- **Accent Mint:** `#A7E8D5`
-- **Success:** `#35B779`
-- **Warning:** `#F4B942`
-- **Error:** `#E76F78`
-- **Text Primary:** `#172033`
-- **Text Secondary:** `#667085`
-- **Border:** `#E7EAF0`
-- **Background:** `#F8FAFC`
-
-### Typography
-- **Hero:** 56-72px, Bold
-- **H1:** 40-48px, Bold
-- **H2:** 30-36px, Bold
-- **H3:** 24px, Semibold
-- **Body:** 16px, Regular
-- **Small:** 14px, Regular
-
-### Spacing
-Uses Tailwind default scale (4px base unit)
-
-### Animations
-- `fade-in` — Opacity transition
-- `slide-up` — Slide from bottom
-- `step-appear` — Gentle scale + fade
-
-## 🤖 AI Integration
-
-### Gemini API Usage
-
-**Model:** `gemini-1.5-flash` (fast, cost-effective)
-
-**Task Breakdown Prompt Structure:**
-```
-SYSTEM PROMPT: You are an adaptive study planning assistant...
-USER TASK: The academic task to break down
-USER PREFERENCES: Focus time, support style, challenges
-OUTPUT SCHEMA: Required JSON structure
-```
-
-**Adaptation Prompt Structure:**
-```
-SYSTEM PROMPT: You are an adaptive learning assistant...
-CURRENT CONTEXT: Task, step, stuck reason
-USER FEEDBACK: Optional additional context
-OUTPUT SCHEMA: Adaptation response structure
-```
-
-### Response Validation
-Uses Zod schemas to validate AI output before rendering:
-
-```typescript
-const schema = z.object({
-  steps: z.array(z.object({
-    title: z.string(),
-    duration: z.number(),
-    difficulty: z.enum(['easy', 'medium', 'hard'])
-  }))
-});
-
-const validated = schema.parse(aiResponse);
-```
-
-### Fallback Planner
-If AI unavailable, deterministic planner provides:
-- Generic steps based on task type (exam, assignment, presentation, etc.)
-- Reasonable time estimates
-- Supportive messaging
-
-## 📊 Data Models
-
-### User
-```typescript
-interface User {
-  id: string;
-  email: string;
-  name: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
-```
-
-### Task
-```typescript
-interface Task {
-  id: string;
-  userId: string;
-  originalTask: string;
-  taskSummary: string;
-  steps: TaskStep[];
-  estimatedTotal: number;
-  createdAt: Date;
-  status: "active" | "completed" | "abandoned";
-}
-```
-
-### TaskStep
-```typescript
-interface TaskStep {
-  id: string;
-  title: string;
-  description: string;
-  duration: number;
-  difficulty: "easy" | "medium" | "hard";
-  tip?: string;
-  completed: boolean;
-}
-```
-
-## 🧪 Testing
-
-### Manual Testing Checklist
-
-**Landing Page:**
-- [ ] All sections visible and readable
-- [ ] Navigation links work
-- [ ] CTAs visible and clickable
-- [ ] Responsive on mobile/tablet/desktop
-- [ ] Animations smooth and respect prefers-reduced-motion
-
-**Authentication:**
-- [ ] Sign up creates new user
-- [ ] Sign in works with existing user
-- [ ] Passwords hashed (if using email/password)
-- [ ] Navigation to onboarding after signup
-
-**Onboarding:**
-- [ ] All 3 steps work
-- [ ] Preferences saved to localStorage
-- [ ] Can navigate back/forward
-- [ ] Button disabled until selections made
-
-**Dashboard:**
-- [ ] Greeting displays user name
-- [ ] Task input accepts text
-- [ ] "Build my plan" button triggers API call
-- [ ] Example task buttons prefill input
-
-**Task Breakdown:**
-- [ ] AI response displayed correctly
-- [ ] Steps show with proper formatting
-- [ ] Progress bar accurate
-- [ ] "Start Focus Mode" button navigates correctly
-
-**Focus Mode (CRITICAL):**
-- [ ] Current step displays prominently
-- [ ] Timer works (start/pause)
-- [ ] "I'm Stuck" modal appears and functions
-- [ ] Adaptation works (AI returns adapted step)
-- [ ] "Done" button progresses through steps
-- [ ] Last step completion navigates to success page
-
-**Responsive Design:**
-- [ ] Test at 375px (mobile)
-- [ ] Test at 768px (tablet)
-- [ ] Test at 1440px (desktop)
-- [ ] No horizontal overflow
-- [ ] Touch targets at least 44x44px
-- [ ] Text readable without zoom
-
-**Accessibility:**
-- [ ] Keyboard navigation (Tab through all interactive elements)
-- [ ] Focus states visible
-- [ ] Color contrast sufficient (WCAG AA)
-- [ ] Screen reader compatible (use tools like NVDA or VoiceOver)
-- [ ] prefers-reduced-motion respected
-
-## 📱 Responsive Breakpoints
-
-- **Mobile:** 320-375px
-- **Tablet:** 768px
-- **Desktop:** 1024px+
-- **Large Desktop:** 1440px+
-
-## ♿ Accessibility Features
-
-✅ **Implemented:**
-- Semantic HTML
-- ARIA labels where needed
-- Keyboard navigation
-- Focus states on all interactive elements
-- Color contrast (WCAG AA)
-- Readable typography
-- Animations respect prefers-reduced-motion
-- Proper heading hierarchy
-- Alt text on images (when present)
-- Form labels associated with inputs
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
-
-```bash
-# 1. Push to GitHub
-git push origin main
-
-# 2. Connect to Vercel
-# Go to vercel.com, import repository
-
-# 3. Set environment variables in Vercel dashboard
-# GEMINI_API_KEY=your_api_key
-
-# 4. Deploy automatically on push
-```
-
-### Docker (Alternative)
-
-```dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY . .
-RUN npm install
-RUN npm run build
-EXPOSE 3000
-CMD ["npm", "start"]
-```
-
-```bash
-docker build -t focusflow .
-docker run -p 3000:3000 -e GEMINI_API_KEY=your_key focusflow
-```
-
-## 📈 Future Improvements
-
-### Short-term (Next Sprint)
-- [ ] MongoDB integration for data persistence
-- [ ] Proper authentication (NextAuth.js)
-- [ ] Task history and analytics
-- [ ] User settings page
-- [ ] Dark mode option
-- [ ] Email verification
-
-### Medium-term (Next Quarter)
-- [ ] Mobile app (React Native)
-- [ ] Spaced repetition for returning tasks
-- [ ] Integration with calendar apps
-- [ ] Progress analytics dashboard
-- [ ] Feedback loop for AI improvement
-- [ ] Community features (study groups)
-
-### Long-term (Future)
-- [ ] Custom AI model fine-tuning
-- [ ] Real-time collaboration
-- [ ] Voice interface
-- [ ] Integration with educational platforms (Canvas, Blackboard, etc.)
-- [ ] Offline mode
-
-## 🤝 Contributing
-
-This is an IncludAI hackathon project. For development:
-
-```bash
-# Create feature branch
-git checkout -b feature/your-feature
-
-# Make changes and test locally
-npm run dev
-
-# Run TypeScript check
-npm run type-check
-
-# Commit with clear messages
-git commit -m "feat: description of feature"
-
-# Push and create Pull Request
-git push origin feature/your-feature
-```
-
-## 📝 Important Notes
-
-### Not a Medical Device
-FocusFlow is an **educational productivity tool**, not a medical device. We do not:
-- Diagnose ADHD, autism, anxiety, or any condition
-- Claim to treat or cure any medical condition
-- Provide medical or psychological advice
-- Replace professional healthcare
-
-### Privacy
-- User task content is stored locally (MVP)
-- No telemetry or tracking
-- No data sold to third parties
-- Clear privacy policy needed before production
-
-### Accessibility
-- Designed with neurodivergent students in mind
-- No stereotyping or stigmatizing language
-- Focuses on strengths and capabilities
-- Different is not broken; it's just different
-
-## 🆘 Troubleshooting
-
-### "GEMINI_API_KEY is not set"
-- [ ] Create `.env.local` file
-- [ ] Add `GEMINI_API_KEY=your_key`
-- [ ] Restart dev server (`npm run dev`)
-
-### "Module not found: @google/generative-ai"
-```bash
-npm install @google/generative-ai
-```
-
-### "Gemini API errors"
-- [ ] Check API key is valid
-- [ ] Check API is enabled in Google Cloud Console
-- [ ] Check rate limits not exceeded
-- [ ] Check response format matches schema
-
-### "localStorage is not defined" (SSR error)
-- Ensure you're using `"use client"` directive
-- Check component runs in browser context
-
-### Build errors
-```bash
-# Clear cache and rebuild
-rm -rf .next
-npm run build
-```
-
-## 📞 Support
-
-For issues or questions:
-1. Check this README
-2. Review component comments
-3. Check console for error messages
-4. Create an issue in GitHub repository
-
-## 📄 License
-
-MIT License - See LICENSE file for details
-
-## 👥 Team
-
-Built for IncludAI Hackathon
+### **Clean, Focused Interface**
+- ✨ Minimalist design
+- 🎯 Only current step visible
+- ♿ WCAG AA accessible
+- 📱 Mobile responsive
+- ⏱️ Built-in timer
+- 📊 Visual progress tracking
 
 ---
 
-**Remember:** FocusFlow's mission is to make the tool adapt to the student, not the other way around. Every feature should support this principle.
+## 🏗 How It Works
 
-**Last Updated:** August 2024
+### **1. Describe Your Task**
+```
+"I need to prepare for my networking exam"
+```
+
+### **2. AI Breaks It Down**
+Groq LLM analyzes and creates:
+- Step 1: Review IP addressing (10 min)
+- Step 2: Practice subnetting (10 min)
+- Step 3: Take practice quiz (15 min)
+- **Total: 35 minutes**
+
+### **3. Focus on One Step**
+Distraction-free interface with:
+- Clear objective
+- Time estimate
+- Progress indicator
+- Optional tutoring
+
+### **4. Get Help Anytime**
+
+**Option A - Text Chat:**
+```
+You: "What's a subnet mask?"
+AI: "A subnet mask is... [detailed explanation]"
+```
+
+**Option B - Voice Mode:**
+```
+You: 🎤 "What's a subnet mask?"
+AI: Responds in text + natural voice 🔊
+```
+
+**Option C - I'm Stuck:**
+```
+You: Click "I'm Stuck" → Select reason
+AI: Adapts step, resets timer, provides encouragement
+```
+
+### **5. Continue Learning**
+Chat history persists—AI remembers what you've covered, building on previous explanations.
+
+---
+
+## 🛠 Technology Stack
+
+### **Frontend**
+- **Next.js 16.3** — Modern React framework
+- **TypeScript** — Type-safe development
+- **Tailwind CSS** — Responsive design
+- **Lucide Icons** — Clean icon library
+- **Web Speech API** — Native browser speech recognition
+
+### **Backend & AI**
+- **Groq API** — Ultra-fast LLM (llama-3.3-70b-versatile)
+  - Task breakdown
+  - Conversational tutoring
+  - Real-time adaptation
+- **ElevenLabs API** — Natural text-to-speech
+  - Female voice (Rachel)
+  - Model: eleven_flash_v2_5
+  - Auto-fallback support
+
+### **Storage**
+- **localStorage** — Persistent chat across steps
+- **MongoDB** (Future) — User data & progress
+
+---
+
+## 📊 User Experience Flow
+
+```
+Task Input
+    ↓
+Groq Breakdown
+    ↓
+View Plan (4-6 steps)
+    ↓
+Focus Mode (Step 1)
+    ├─ Chat Mode
+    │  ├─ Text Chat (Groq)
+    │  └─ Voice Mode (Web Speech + ElevenLabs)
+    ├─ I'm Stuck
+    │  ├─ Select reason
+    │  └─ Adapt step (Groq)
+    └─ Camera (Future)
+       ├─ Emotion detection
+       └─ Proactive response
+    ↓
+Next Step / Complete
+```
+
+---
+
+## 🎯 Use Cases
+
+### **Scenario 1: Overwhelming Project**
+```
+Student: "I have to write a 20-page research paper"
+FocusFlow:
+✓ Breaks into: Research → Outline → Draft → Edit
+✓ Gives realistic time estimates
+✓ Student focuses on ONE section at a time
+✓ AI provides writing help via chat
+```
+
+### **Scenario 2: Flexible Learning**
+```
+Student speaks: 🎤 "Explain photosynthesis"
+FocusFlow:
+✓ Transcribes voice
+✓ Groq generates explanation
+✓ ElevenLabs reads it aloud
+✓ Student listens + reads simultaneously
+```
+
+### **Scenario 3: Getting Unstuck**
+```
+Student: Clicks "I'm Stuck" → Selects "I don't understand"
+FocusFlow:
+✓ Simplifies the step
+✓ Adds examples
+✓ Resets time estimate
+✓ Asks for clarification via chat
+```
+
+### **Scenario 4: Proactive Support (Future)**
+```
+Camera detects: 😰 Stress/Overwhelm
+AI: "I notice you might be feeling overwhelmed. 
+     Want to take a 5-minute break or simplify this step?"
+```
+
+---
+
+## 🚀 Installation
+
+### **Prerequisites**
+- Node.js 18+
+- npm or yarn
+
+### **Setup**
+```bash
+# Clone repository
+git clone https://github.com/tuturdhy/focusflow-ai.git
+cd focusflow-ai
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env.local
+
+# Add API keys to .env.local
+GROQ_API_KEY=gsk_...
+ELEVENLABS_API_KEY=sk_...
+
+# Start development server
+npm run dev
+```
+
+Open http://localhost:3000
+
+---
+
+## 🗺 Roadmap
+
+### **Phase 1: Core MVP ✅ Complete**
+- ✅ AI task breakdown (Groq)
+- ✅ Focus mode with timer
+- ✅ Text chat tutoring
+- ✅ Voice input/output (Web Speech + ElevenLabs)
+- ✅ I'm Stuck adaptation
+- ✅ Persistent chat history
+- ✅ Responsive design
+
+### **Phase 2: Emotion Detection 🚀 In Progress**
+- 🎥 Camera integration
+- 😊 Emotion detection (MediaPipe)
+- 🤖 Proactive responses
+- 💡 Emotion-triggered adaptations
+
+### **Phase 3: Learning Analytics**
+- 📈 Progress tracking
+- ⏱️ Time metrics
+- 🎯 Custom goals
+- 📊 Dashboard
+
+
+
+---
+
+## 📄 License
+
+MIT License — Free to use and modify.
+
+---
+
+## 🤝 Contributing
+
+Contributions welcome!
+
+```bash
+git checkout -b feature/your-feature
+git commit -m "feat: add your feature"
+git push origin feature/your-feature
+```
+
+---
+
+## 💬 Support
+
+- 📧 Email: tuturdhy@gmail.com
+- 🐛 Issues: [GitHub Issues](https://github.com/tuturdhy/focusflow-ai/issues)
+- 💭 Discussions: [GitHub Discussions](https://github.com/tuturdhy/focusflow-ai/discussions)
+
+---
+
+## 🌟 Acknowledgments
+
+- **Groq** — Ultra-fast LLM inference
+- **ElevenLabs** — Natural text-to-speech
+- **Next.js** — Amazing React framework
+- **Tailwind CSS** — Utility-first styling
+- **Web Speech API** — Browser-native voice
+
+---
+
+## ⭐ Support This Project
+
+If FocusFlow helps you, please:
+- ⭐ Star this repository
+- 🔗 Share with friends and classmates
+- 💬 Give feedback
+- 🐛 Report issues
+
+---
+
+> **"Don't make the student adapt to the tool. Make the tool adapt to the student."**
+>
+> FocusFlow AI — Designed for neurodivergent and all learners.
