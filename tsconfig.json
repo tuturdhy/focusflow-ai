@@ -16,7 +16,6 @@
     "forceConsistentCasingInFileNames": true,
     "allowJs": true,
     "incremental": true,
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./*"]
     },
